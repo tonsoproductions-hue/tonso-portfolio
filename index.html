@@ -9,6 +9,22 @@ body{background:#f4ecd8}aside{background:#f4ecd8}aside button{color:#201c14}@med
 @container(max-width:580px){.sun-link{top:56.607143%;height:18.035714%}}
 .hero:has(.sun-link:is(:hover,:focus-visible)) .sun{filter:drop-shadow(0 0 14px rgba(72,215,196,.9)) drop-shadow(0 0 30px rgba(72,215,196,.45))}
 .sun-link:focus-visible{outline:2px solid #201c14;outline-offset:3px}
+#photography{border-top:1px solid}
+#photography h2{margin-bottom:8px}
+.issue{display:grid;grid-template-columns:56% 44%;position:relative;border:1.5px solid;border-radius:10px;overflow:hidden;margin:clamp(28px,4cqw,66px) 0 0;box-shadow:6px 6px #947e532e;background:#fff9e840}
+.night .issue{background:#ffffff08}
+.issue:nth-of-type(even){grid-template-columns:44% 56%}
+.issue:nth-of-type(even) img{grid-column:2;grid-row:1}
+.issue img{display:block;width:100%;height:100%;min-height:32cqw;object-fit:cover;aspect-ratio:3/2}
+.issue-copy{padding:clamp(20px,3.2cqw,52px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.issue h3{font:normal clamp(42px,6.2cqw,94px)/1 Georgia;letter-spacing:-.055em;margin:12px 0 18px}
+.issue .chapters{border-top:1px solid #99856280;padding-top:14px;margin:20px 0;font-size:clamp(12px,1.15cqw,17px)}
+.issue .count{position:absolute;top:16px;left:16px;background:#faf5e8;color:#201c14;padding:6px 10px;font:600 12px monospace;border-radius:3px}
+.issue:nth-of-type(even) .count{left:auto;right:16px}
+.issue .more{color:var(--red);font-weight:600}
+.issue:hover,.issue:focus-visible{color:inherit;text-decoration:none;border-color:var(--red)}
+.issue:hover .more,.issue:focus-visible .more{text-decoration:underline;text-underline-offset:4px}
+@container(max-width:760px){.issue,.issue:nth-of-type(even){display:block}.issue img{height:auto;aspect-ratio:3/2}.issue:nth-of-type(even) .count{right:auto;left:16px}.issue h3{margin:8px 0 12px}.issue .chapters{margin:14px 0}}
 </style>
 <aside aria-label="Choose a portfolio style"><button>01 · Trailhead</button><button>02 · Field Notes</button><button>03 · Night Map</button></aside><main id="hero"></main>
 <script>
@@ -33,14 +49,55 @@ function topo(){
 let s='<svg class="art" viewBox="0 0 500 500" fill="none">'
 for(let n=0;n<39;n++){let d='';for(let i=0;i<=150;i++){let t=i*Math.PI/75,r=(12+9*n)*(1+.12*Math.cos(4*t+n*.03)+.12*Math.sin(3*t)+.04*Math.cos(7*t));d+=(i?'L':'M')+(265+r*Math.cos(t)).toFixed(1)+' '+(230+r*Math.sin(t)).toFixed(1)}s+='<path stroke="#8cae87" opacity="'+(n%5?'.34':'.78')+'" d="'+d+'Z"/>'}
 return s+'<path stroke="#ff9264" stroke-width="3" stroke-dasharray="7 5" d="M95 434Q210 430 165 340T302 301Q402 275 265 230"/><g fill="#ff9264"><circle cx="95" cy="434" r="7"/><circle cx="165" cy="340" r="7"/><circle cx="302" cy="301" r="7"/><path d="M265 207l-18 32h36Z"/></g><g fill="#f4ecd8" font-family="monospace" font-size="14"><text x="48" y="463">AUSTIN</text><text x="277" y="201">SUMMIT</text><text x="316" y="323">WORLDLY</text></g></svg>'}
-const work='<section class="block" id="work"><small>06 projects · Operations, tools & experiments</small><h2>Selected work</h2>'+[
+const work='<section class="block" id="work"><small>05 projects · Operations, tools & experiments</small><h2>Selected work</h2>'+[
 ['Access Request Redesign','At Worldly, too many requests landed in “Other.” I reorganized roughly 30 options into more than 100 categories by department so people could find the access they needed.'],
 ['Vinyl Cabinet','I built a web and iPhone app for cataloging records. Photograph a sleeve, choose the pressing on Discogs, then flip through the covers or shuffle the collection. <a href="https://wax-cabinet.vercel.app/">Open Vinyl Cabinet ↗</a>'],
 ['AI Spend Forecasting','At Worldly, I modeled how current AI usage would translate into future costs. I compared providers and proposed team budgets and model limits for the CFO and CTO.'],
 ['Digital Ops Rework','I connected HoneyBook, Sheets, Zapier and Make to run a seven-stage client pipeline for an independent makeup business. <a href="'+base+'consulting-case-study.html">Read the case study ↗</a>'],
-['Waterline Studies','An interactive study of how the same water simulation looks under different drawing techniques. Move through the water or tap to drop a stone. <a href="'+base+'waterline-studies.html">Explore the studies ↗</a>'],
 ['Apartment Comparison Tool','I weighted the tradeoffs for every apartment I toured and built a tool to compare them. <a href="'+base+'apartment-comparison_2%20(1).html">Try the tool ↗</a>']].map(([n,p],i)=>'<details><summary><span><span class="num">0'+(i+1)+'</span>'+n+'</span></summary><p>'+p+'</p></details>').join('')+'</section>'
-const photos='<section class="block" id="photography"><small>Photography · 04</small><h2>Field journals</h2>'+['Japan','Peru','Asia','Chicago'].map((n,i)=>'<a class="row" href="'+base+n.toLowerCase()+'.html"><span><span class="num">0'+(4-i)+'</span>'+n+'</span><small>'+['Late autumn 2026','Autumn 2026','Summer 2025','Summer 2024'][i]+' ↗</small></a>').join('')+'</section>'
+const photos=`<section class="block" id="photography"><small>From the summit · 04 journals</small><h2>Field journals</h2>
+<p>Moments that made me slow down and look.</p>
+    <a class="issue" href="japan.html">
+      <img src="img/japan/cover-moat.webp" alt="Autumn trees beside the moat at Osaka Castle" loading="lazy">
+      <div class="issue-copy">
+        <small>Issue 04 · Late Autumn 2026</small>
+        <h3 class="brush">Japan</h3>
+        <p>From the still water at Osaka Castle to the lights reflected in the Dotonbori canal.</p><span class="count">9 photographs</span>
+        <p class="chapters">Around the Moat · At the Counter · After Rain</p>
+        <span class="more">Open the issue →</span>
+      </div>
+    </a>
+    <a class="issue" href="peru.html">
+      <img src="img/vinicunca-cover.jpg" alt="Vinicunca (Rainbow Mountain), Cusco region" loading="lazy">
+      <div class="issue-copy">
+        <small>Issue 03 · Autumn 2026</small>
+        <h3 class="brush">Peru</h3>
+        <p>From the cliffs of Lima to the rooftops of Cusco and the striped slopes of Vinicunca.</p><span class="count">18 photographs</span>
+        <p class="chapters">Lima · Cusco · Vinicunca · Between places</p>
+        <span class="more">Open the issue →</span>
+      </div>
+    </a>
+    <a class="issue" href="asia.html">
+      <img src="img/asia/cover-chureito-pagoda.jpg" alt="Chureito Pagoda above Fujiyoshida, Japan" loading="lazy">
+      <div class="issue-copy">
+        <small>Issue 02 · Summer 2025</small>
+        <h3 class="brush">Asia</h3>
+        <p>A summer in Vietnam and Japan, from the streets of Saigon to a hillside overlooking Mount Fuji.</p><span class="count">19 photographs</span>
+        <p class="chapters">Saigon · Huế · Mount Fuji · Tokyo</p>
+        <span class="more">Open the issue →</span>
+      </div>
+    </a>
+    <a class="issue" href="chicago.html">
+      <img src="img/chicago/cover-trading-room.jpg" alt="The Chicago Stock Exchange Trading Room" loading="lazy">
+      <div class="issue-copy">
+        <small>Issue 01 · Summer 2024</small>
+        <h3 class="brush">Chicago</h3>
+        <p>A walk through Chicago’s side streets, along the river and into downtown after dark.</p><span class="count">16 photographs</span>
+        <p class="chapters">Street level · The river · Downtown · After dark</p>
+        <span class="more">Open the issue →</span>
+      </div>
+    </a>
+</section>`
 const camps=[
 ['V','Worldly','Business Operations Manager','May 2026 – present','I took ownership of the access request process in 12 weeks. I manage how people get access to tools, track software renewals and forecast AI spending.','100+','internal platforms','100+','SaaS contracts'],
 ['IV','Independent consulting','Beauty & cosmetics','Jan 2026 – present','I connected client intake, bookings and payouts for an independent beauty team. Each handoff now passes the information the next person needs.','7','pipeline stages','0','payout disputes'],
@@ -59,7 +116,7 @@ main.className=['trail','book','night'][i]
 main.innerHTML='<header><b>Tonso Trail</b><nav><a href="#journey">Experience</a><a href="#work">Work</a><a href="#photography">Journals</a><a href="'+base+'Jonathan_Ton_Resume.pdf">Résumé ↗</a></nav></header>'+
 (i===1?'<div class="spread"><div><small>Field notes · Vol. 04</small><h1>Jonathan <br>Ton</h1><p>I manage business operations at Worldly. Away from my desk, I photograph the places I pass through.</p><a class="cta" href="#journey">Explore the five camps ↓</a></div><div class="plate"><img src="/img/japan/dotonbori.webp" alt="The Dotonbori canal lit up at night"><a href="'+base+'japan.html">Japan · Nine photographs ↗</a></div></div>':
 '<div class="hero">'+(i?topo():hills())+'<div class="intro"><small>'+(i?'Operations / Systems / Automation':'Business Operations · Worldly')+'</small><h1>Jonathan Ton</h1><p>'+(i?'I manage access across 100+ platforms at Worldly and build tools for decisions I make again and again.':'I build systems that help people get the tools they need at work. Off the clock, I carry a camera.')+'</p><a class="cta" href="#journey">Explore the five camps ↓</a></div>'+(i?'':'<a class="sun-link" href="waterline-studies.html" aria-label="Waterline studies"></a><div class="seal">TONSO<strong>山</strong>TRAIL</div>')+'</div>')+
-'<div class="line mono"><a href="#journey">05 Camps</a><a href="#work">06 Projects</a><a href="#photography">04 Journals</a></div>'+
+'<div class="line mono"><a href="#journey">05 Camps</a><a href="#work">05 Projects</a><a href="#photography">04 Journals</a></div>'+
 jobs+work+photos+'<footer id="contact"><a href="mailto:jonathanton98@gmail.com">jonathanton98@gmail.com ↗</a><a href="https://www.linkedin.com/in/jonathan-ton/">LinkedIn ↗</a></footer>'
 camp(0)
 }
