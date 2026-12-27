@@ -265,11 +265,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   <div class="hero-copy wrap">
     <p class="label">Tonso Trail · A journey across the four nations</p>
     <h1 class="brush">Jonathan Ton</h1>
-    <p class="lede">Operations, systems and automation, and a person with a camera. This portfolio is a made-up journey across the four nations, climbing from water to air: <strong>five camps</strong> for the jobs that got me here, <strong>four temples</strong> for the things I built along the way.</p>
+    <p class="lede">Operations, systems and automation, and a person with a camera. This portfolio is a made-up journey across the four nations, climbing from water to air: <strong>five camps</strong> for the jobs that got me here, <strong>three temples</strong> for the things I built along the way.</p>
     <dl class="facts">
       <div><dt>Trailhead</dt><dd>Austin · 2020</dd></div>
       <div><dt>Current camp</dt><dd>Worldly · 2026</dd></div>
-      <div><dt>Checkpoints</dt><dd>10</dd></div>
+      <div><dt>Checkpoints</dt><dd>9</dd></div>
     </dl>
     <a class="cta" href="#journey">Start the climb
       <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1v11M1 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
@@ -354,7 +354,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <div class="map-col">
       <div class="map-sticky">
         <div class="map-frame">
-          <svg id="map" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Topographic map of the Tonso Trail, climbing from the trailhead to the summit through ten checkpoints"></svg>
+          <svg id="map" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Topographic map of the Tonso Trail, climbing from the trailhead to the summit through nine checkpoints"></svg>
           <div class="map-legend"><span><b>Tonso Trail</b> · Sheet 1 of 1</span><span>Scale 1:25,000</span><span>Contour interval 50 m</span></div>
         </div>
       </div>
@@ -512,31 +512,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         </div>
       </article>
 
-      <article data-element="air" class="stop" data-alt="4880" data-name="The Heat Tax" data-short="Heat Tax" data-num="VIII" data-stamp="TEMPLE VIII · 2026">
+      <article data-element="air" class="stop" data-alt="4960" data-name="Apartment Comparison Tool" data-short="Apt. tool" data-num="VIII" data-stamp="TEMPLE VIII · 2025">
         <div class="pin"><span>VIII</span></div>
         <div class="card">
           <div class="stamp"></div>
           <header>
-            <p class="label"><span>Temple VIII</span><span>2026</span></p>
-            <h3 class="brush">The Heat Tax</h3>
-            <p class="role">Running data analysis</p>
-          </header>
-          <p>My easy runs in Houston kept hitting race-level heart rates, so I pulled every run off my COROS watch to find out why. Between 65°F and 80°F, my heart rate ran 27 bpm higher even at a slower pace. The heat, not my fitness, was setting the effort.</p>
-          <dl class="stats">
-            <div><dt>Runs analyzed</dt><dd>175</dd></div>
-            <div><dt>Heart-rate cost</dt><dd>+27 bpm</dd></div>
-            <div><dt>Heat band</dt><dd>65–80°F</dd></div>
-          </dl>
-          <ul class="chips"><li>COROS</li><li>Data analysis</li><li>Claude</li></ul>
-        </div>
-      </article>
-
-      <article data-element="air" class="stop" data-alt="4960" data-name="Apartment Comparison Tool" data-short="Apt. tool" data-num="IX" data-stamp="TEMPLE IX · 2025">
-        <div class="pin"><span>IX</span></div>
-        <div class="card">
-          <div class="stamp"></div>
-          <header>
-            <p class="label"><span>Temple IX</span><span>2025</span></p>
+            <p class="label"><span>Temple VIII</span><span>2025</span></p>
             <h3 class="brush">Apartment Comparison Tool</h3>
             <p class="role">Weighted scoring for every place I toured</p>
           </header>
@@ -717,7 +698,7 @@ const mapBox = map.node().getBoundingClientRect();
 const H = Math.round(Math.max(800, Math.min(1500, mapBox.width > 0 ? W * mapBox.height / mapBox.width : 800)));
 const SY = H / 800;
 map.attr('viewBox', `0 0 ${W} ${H}`);
-const pts = [[118,738],[262,662],[150,572],[330,492],[214,404],[400,334],[290,262],[448,196],[322,132],[448,62]].map(([x,y])=>[x,y*SY]);
+const pts = [[118,738],[262,662],[150,572],[330,492],[214,404],[400,334],[290,262],[205,159],[448,62]].map(([x,y])=>[x,y*SY]);
 const alts = stops.map(s=>+s.dataset.alt);
 
 function hash(x,y){ const h=Math.sin(x*127.1+y*311.7)*43758.5453; return h-Math.floor(h); }
