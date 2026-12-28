@@ -602,12 +602,18 @@
 
   }
 
-  function frame(){
+  // The physics advances one step per drawn frame and is tuned for 60 a second. On 120 Hz and
+  // 144 Hz screens, skip the extra frames: the water keeps its speed and costs half as much.
+  const FRAME_MS = 1000 / 60;
+  let due = 0;
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (now < due - 2) return;                          // 2ms slack for timer jitter
+    due = Math.max(due, now - FRAME_MS) + FRAME_MS;
     step();
     draw();
-    requestAnimationFrame(frame);
   }
-  frame();
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
